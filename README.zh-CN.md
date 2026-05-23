@@ -85,17 +85,25 @@ bash scripts/schedule_setup.sh status
 
 ### 手动命令
 
+**通过 `run.sh` 便捷执行（推荐）：**
+
 ```bash
+# 手动每日提炼（等同于 23:00 自动任务）
+bash scripts/run.sh consolidate
+
+# 手动每周审查（等同于周日 22:00 自动任务）
+bash scripts/run.sh review
+
 # 查看系统状态
+bash scripts/run.sh status
+```
+
+**直接调用 Python 脚本：**
+
+```bash
 python3 scripts/memory_consolidator.py status
-
-# 手动触发提炼
 python3 scripts/memory_consolidator.py consolidate
-
-# 归档超过 7 天的记忆
 python3 scripts/memory_consolidator.py archive
-
-# 执行周审查
 python3 scripts/memory_consolidator.py review
 ```
 
@@ -105,12 +113,14 @@ python3 scripts/memory_consolidator.py review
 .
 ├── scripts/
 │   ├── memory_consolidator.py   # 核心引擎（500+ 行，纯标准库）
+│   ├── run.sh                   # 手动执行便捷入口
 │   └── schedule_setup.sh        # macOS launchd 部署脚本
 ├── docs/
 │   └── memory-system-guide.md   # 完整使用指南
 ├── .gitignore
 ├── LICENSE                      # MIT
 ├── CHANGELOG.md
+├── CODEBUDDY.md                 # CodeBuddy IDE 项目指南
 ├── README.md                    # 英文版
 └── README.zh-CN.md              # 你正在看
 ```

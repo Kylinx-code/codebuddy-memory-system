@@ -85,17 +85,25 @@ The system runs automatically in the background:
 
 ### Manual Commands
 
+**Quick execution via `run.sh` (recommended):**
+
 ```bash
+# Manual daily consolidation (same as 23:00 auto-task)
+bash scripts/run.sh consolidate
+
+# Manual weekly review (same as Sunday 22:00 auto-task)
+bash scripts/run.sh review
+
 # Check system status
+bash scripts/run.sh status
+```
+
+**Direct Python invocation:**
+
+```bash
 python3 scripts/memory_consolidator.py status
-
-# Manually trigger consolidation
 python3 scripts/memory_consolidator.py consolidate
-
-# Archive memories older than 7 days
 python3 scripts/memory_consolidator.py archive
-
-# Run a weekly review
 python3 scripts/memory_consolidator.py review
 ```
 
@@ -105,12 +113,14 @@ python3 scripts/memory_consolidator.py review
 .
 ├── scripts/
 │   ├── memory_consolidator.py   # Core engine (500+ lines, pure stdlib)
+│   ├── run.sh                   # Convenient manual execution entry point
 │   └── schedule_setup.sh        # launchd deployment for macOS
 ├── docs/
 │   └── memory-system-guide.md   # Full user guide (Chinese)
 ├── .gitignore
 ├── LICENSE                      # MIT
 ├── CHANGELOG.md
+├── CODEBUDDY.md                 # Project guide for CodeBuddy IDE
 ├── README.md                    # You are here
 └── README.zh-CN.md              # Chinese version
 ```
